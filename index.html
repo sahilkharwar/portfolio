@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahil Kharwar — AI Engineer & Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Sahil Kharwar — AI Engineer, Generative AI & Agentic AI Developer, LLM Application Developer, Python Backend & Full-Stack Developer." />
+
+  <!-- Google Fonts: Syne, Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            syne: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#05060a',
+            surface: '#0b0e17',
+            cyanGlow: '#22d3ee',
+            indigoGlow: '#6366f1',
+            emeraldGlow: '#10b981',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #05060a;
+      --cyan: #22d3ee;
+      --indigo: #6366f1;
+      --emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-obsidian);
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05060a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #22d3ee;
+    }
+
+    /* Lightweight Static Neural Aurora Mesh */
+    .aurora-mesh {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(34, 211, 238, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(99, 102, 241, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.08) 0%, transparent 48%);
+    }
+
+    .bg-micro-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* GPU-Friendly Obsidian Spotlight Card (No per-card backdrop-filter overdraw) */
+    .spotlight-card {
+      position: relative;
+      background: rgba(12, 16, 28, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Mouse-tracking Radial Surface Highlight (Only rendered on hovered card) */
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(34, 211, 238, 0.11),
+        rgba(99, 102, 241, 0.05) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: rgba(34, 211, 238, 0.38);
+      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.75), 0 0 24px -6px rgba(34, 211, 238, 0.14);
+    }
+
+    .lift-card:hover {
+      transform: translate3d(0, -3px, 0);
+    }
+
+    .spotlight-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Aurora Gradient Typography */
+    .text-aurora {
+      background: linear-gradient(125deg, #ffffff 12%, #22d3ee 45%, #818cf8 75%, #10b981 98%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Sleek CTA Button */
+    .btn-aurora {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(99, 102, 241, 0.22));
+      border: 1px solid rgba(34, 211, 238, 0.48);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.16);
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-aurora:hover {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(99, 102, 241, 0.32));
+      border-color: rgba(34, 211, 238, 0.85);
+      box-shadow: 0 0 32px rgba(34, 211, 238, 0.3);
+      transform: translate3d(0, -1px, 0);
+    }
+
+    /* Active Filter Pill */
+    .filter-btn.active {
+      background: linear-gradient(125deg, #22d3ee, #818cf8);
+      color: #05060a;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+    }
+
+    /* Dual-Direction Infinite Marquee (GPU transform) */
+    .marquee-wrapper {
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+
+    .marquee-track-left {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: scrollLeft 38s linear infinite;
+    }
+
+    .marquee-track-right {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: scrollRight 42s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track-left,
+    .marquee-wrapper:hover .marquee-track-right {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes scrollRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* SVG Bezier Data Packet Flow */
+    .pipeline-path-flow {
+      stroke-dasharray: 8 10;
+      animation: dashFlow 1.8s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -36; }
+    }
+
+    /* Custom Magnetic Cursor (Desktop Fine Pointer Only) */
+    @media (pointer: fine) {
+      #cursor-dot, #cursor-ring {
+        display: flex;
+      }
+    }
+    @media (pointer: coarse) {
+      #cursor-dot, #cursor-ring {
+        display: none !important;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-obsidian text-slate-200 selection:bg-cyan-400/30 selection:text-cyan-200">
+
+  <!-- Custom Magnetic Cursor (GPU translate3d) -->
+  <div id="cursor-dot" class="hidden fixed top-0 left-0 w-2 h-2 rounded-full bg-cyan-400 pointer-events-none z-[100] will-change-transform"></div>
+  <div id="cursor-ring" class="hidden fixed top-0 left-0 w-9 h-9 rounded-full border border-cyan-400/50 bg-cyan-400/5 pointer-events-none z-[99] items-center justify-center will-change-transform transition-[width,height,background-color,border-color] duration-150">
+    <span id="cursor-label" class="font-mono text-[9px] font-bold tracking-widest text-cyan-200 opacity-0 transition-opacity duration-150"></span>
+  </div>
+
+  <!-- Fast Boot Curtain -->
+  <div id="preloader" class="fixed inset-0 z-[90] bg-[#05060a] flex flex-col items-center justify-center px-6">
+    <div class="w-full max-w-sm space-y-4">
+      <div class="flex items-center justify-between font-mono text-xs text-slate-400">
+        <span class="flex items-center gap-2 text-cyan-400">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          SAHIL.AI // NEURAL_OS
+        </span>
+        <span id="loader-percent" class="text-white font-semibold">0%</span>
+      </div>
+      <div class="w-full h-[2px] bg-slate-800/90 rounded-full overflow-hidden">
+        <div id="loader-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-indigo-500 to-emerald-400"></div>
+      </div>
+      <div id="loader-status" class="font-mono text-[11px] text-slate-500 h-4">Initializing neural workspace...</div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[85] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-indigo-500 to-emerald-400"></div>
+  </div>
+
+  <!-- ==================== FLOATING GLASS NAVBAR ==================== -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
+    <div class="max-w-6xl mx-auto pointer-events-auto rounded-2xl bg-[#090c15]/90 backdrop-blur-md border border-white/[0.08] shadow-[0_12px_36px_rgba(0,0,0,0.6)] px-4 sm:px-6 py-2.5 flex items-center justify-between">
+      
+      <!-- Monogram Brand -->
+      <a href="#hero" class="magnetic-el flex items-center gap-3 group" data-cursor="TOP">
+        <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 border border-cyan-400/40 flex items-center justify-center font-syne font-extrabold text-sm text-white group-hover:border-cyan-400 transition-colors">
+          SK
+          <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400"></span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-sm sm:text-base text-white tracking-tight leading-none">Sahil Kharwar</span>
+          <span class="font-mono text-[10px] text-cyan-400/90 tracking-widest uppercase mt-1">AI &amp; Full-Stack</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-1">
+        <a href="#hero" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">Overview</a>
+        <a href="#experience" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">Experience</a>
+        <a href="#projects" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">Projects</a>
+        <a href="#skills" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">Stack</a>
+        <a href="#education" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">Credentials</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <a href="#contact" class="magnetic-el btn-aurora hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white" data-cursor="HIRE">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Hire for AI Roles
+        </a>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-200 hover:text-cyan-400">
+          <i class="fa-solid fa-bars text-base" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 pointer-events-auto rounded-2xl bg-[#090c15]/95 backdrop-blur-md border border-white/[0.08] p-3 space-y-1 shadow-2xl">
+      <a href="#hero" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-cyan-400">Overview</a>
+      <a href="#experience" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-cyan-400">Experience</a>
+      <a href="#projects" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-cyan-400">Projects</a>
+      <a href="#skills" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-cyan-400">Technical Stack</a>
+      <a href="#education" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/[0.06] hover:text-cyan-400">Education &amp; Research</a>
+      <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-cyan-400 hover:bg-white/[0.06]">Contact Sahil &rarr;</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden aurora-mesh bg-micro-grid">
+    <!-- Lightweight Interactive Neural Canvas (Paused automatically when offscreen) -->
+    <canvas id="neural-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#05060a] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Kinetic Typography & Actions -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="hero-stagger inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] text-xs font-mono">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span class="text-cyan-300">Seeking Junior AI Engineer / GenAI Developer Roles</span>
+            <span class="text-slate-600">&bull;</span>
+            <span class="text-slate-400"><i class="fa-solid fa-location-dot text-indigo-400 mr-1"></i>Ambernath (E), Mumbai</span>
+          </div>
+
+          <div class="space-y-3">
+            <p class="hero-stagger font-mono text-xs sm:text-sm uppercase tracking-[0.25em] text-cyan-400">
+              AI Engineer &amp; Full-Stack Architect
+            </p>
+            <h1 class="hero-stagger font-syne text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight text-white leading-[1.04]">
+              SAHIL <span class="text-aurora">KHARWAR</span>
+            </h1>
+            <h2 class="hero-stagger font-display text-base sm:text-xl font-medium text-slate-300 leading-relaxed pt-1">
+              Generative AI &amp; Agentic AI <span class="text-cyan-400 mx-1">/</span> LLM Application Developer <span class="text-indigo-400 mx-1">/</span> Python Backend &amp; Full-Stack Developer
+            </h2>
+          </div>
+
+          <p class="hero-stagger text-slate-400 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+            Engineering production-grade <span class="text-white font-medium">Generative AI systems</span>, multi-agent RAG pipelines, and low-latency full-stack applications with <span class="font-mono text-cyan-300 text-xs sm:text-sm">Python</span>, <span class="font-mono text-cyan-300 text-xs sm:text-sm">FastAPI</span>, <span class="font-mono text-indigo-300 text-xs sm:text-sm">React 19</span>, and <span class="font-mono text-indigo-300 text-xs sm:text-sm">Next.js</span>. Co-author of 2026 MARL cybersecurity research and team lead on multi-agent AI platforms.
+          </p>
+
+          <!-- Magnetic CTA Row -->
+          <div class="hero-stagger flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#projects" class="magnetic-el btn-aurora inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-display font-semibold text-sm text-white" data-cursor="EXPLORE">
+              <i class="fa-solid fa-sparkles text-cyan-300"></i>
+              Explore AI Systems
+            </a>
+            <a href="#contact" class="magnetic-el inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-display font-semibold text-sm text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] hover:border-cyan-400/50 transition-colors" data-cursor="CONNECT">
+              <i class="fa-regular fa-paper-plane text-indigo-400"></i>
+              Get in Touch
+            </a>
+          </div>
+
+          <!-- Quick Copy & Social Chips -->
+          <div class="hero-stagger flex flex-wrap items-center gap-2.5 pt-2">
+            <a href="https://github.com/sahilkharwar" target="_blank" rel="noopener noreferrer" class="magnetic-el inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-cyan-400/50 text-slate-300 hover:text-white text-xs font-mono transition-colors" data-cursor="GITHUB">
+              <i class="fa-brands fa-github text-cyan-400"></i>
+              github.com/sahilkharwar
+            </a>
+            <a href="https://linkedin.com/in/sahil-kharwar-68bb2425a" target="_blank" rel="noopener noreferrer" class="magnetic-el inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-indigo-400/50 text-slate-300 hover:text-white text-xs font-mono transition-colors" data-cursor="LINKEDIN">
+              <i class="fa-brands fa-linkedin text-indigo-400"></i>
+              LinkedIn
+            </a>
+            <button onclick="copyToClipboard('sahil09kharwar@gmail.com', 'Email')" class="magnetic-el inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-emerald-400/50 text-slate-300 hover:text-white text-xs font-mono transition-colors cursor-pointer" data-cursor="COPY">
+              <i class="fa-regular fa-envelope text-emerald-400"></i>
+              sahil09kharwar@gmail.com
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Agentic Pipeline Visualizer -->
+        <div class="lg:col-span-5 hero-stagger">
+          <div class="spotlight-card lift-card p-5 sm:p-6 shadow-2xl" id="agent-visualizer-card">
+            <div class="spotlight-content space-y-5">
+              
+              <!-- Header Bar -->
+              <div class="flex items-center justify-between pb-3.5 border-b border-white/[0.08]">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                  <span class="ml-2 font-mono text-xs text-slate-400">agentic_workflow.graph</span>
+                </div>
+                <button id="trigger-agent-pulse" class="px-2.5 py-1 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/30 font-mono text-[10px] text-cyan-300 transition-colors cursor-pointer" data-cursor="RUN">
+                  <i class="fa-solid fa-play mr-1"></i>Simulate Run
+                </button>
+              </div>
+
+              <!-- Interactive SVG Bezier Node Graph -->
+              <div class="relative py-2">
+                <svg class="w-full h-44 overflow-visible" viewBox="0 0 380 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Connecting Bezier Paths -->
+                  <path d="M 85 42 C 135 42, 135 28, 190 28" stroke="rgba(34,211,238,0.25)" stroke-width="1.5" />
+                  <path d="M 85 42 C 135 42, 135 88, 190 88" stroke="rgba(99,102,241,0.25)" stroke-width="1.5" />
+                  <path d="M 85 42 C 135 42, 135 148, 190 148" stroke="rgba(16,185,129,0.25)" stroke-width="1.5" />
+
+                  <path d="M 275 28 C 315 28, 315 88, 345 88" stroke="rgba(34,211,238,0.25)" stroke-width="1.5" />
+                  <path d="M 275 88 L 345 88" stroke="rgba(99,102,241,0.25)" stroke-width="1.5" />
+                  <path d="M 275 148 C 315 148, 315 88, 345 88" stroke="rgba(16,185,129,0.25)" stroke-width="1.5" />
+
+                  <!-- Animated Data Packet Flow Overlay -->
+                  <path d="M 85 42 C 135 42, 135 28, 190 28" stroke="#22d3ee" stroke-width="2" class="pipeline-path-flow" />
+                  <path d="M 85 42 C 135 42, 135 88, 190 88" stroke="#818cf8" stroke-width="2" class="pipeline-path-flow" />
+                  <path d="M 85 42 C 135 42, 135 148, 190 148" stroke="#10b981" stroke-width="2" class="pipeline-path-flow" />
+                  <path d="M 275 28 C 315 28, 315 88, 345 88" stroke="#22d3ee" stroke-width="2" class="pipeline-path-flow" />
+                  <path d="M 275 88 L 345 88" stroke="#818cf8" stroke-width="2" class="pipeline-path-flow" />
+                  <path d="M 275 148 C 315 148, 315 88, 345 88" stroke="#10b981" stroke-width="2" class="pipeline-path-flow" />
+
+                  <!-- Node 1: Planner Agent -->
+                  <g transform="translate(6, 20)">
+                    <rect width="80" height="44" rx="10" fill="#0f1524" stroke="#22d3ee" stroke-width="1.2" />
+                    <text x="40" y="19" fill="#22d3ee" font-family="JetBrains Mono" font-size="9" font-weight="600" text-anchor="middle">PLANNER</text>
+                    <text x="40" y="33" fill="#94a3b8" font-family="JetBrains Mono" font-size="8" text-anchor="middle">LangGraph</text>
+                  </g>
+
+                  <!-- Node 2A: Hybrid RAG -->
+                  <g transform="translate(188, 8)">
+                    <rect width="88" height="40" rx="10" fill="#0f1524" stroke="#38bdf8" stroke-width="1.2" />
+                    <text x="44" y="18" fill="#e2e8f0" font-family="JetBrains Mono" font-size="9" font-weight="600" text-anchor="middle">HYBRID RAG</text>
+                    <text x="44" y="31" fill="#38bdf8" font-family="JetBrains Mono" font-size="8" text-anchor="middle">pgvector</text>
+                  </g>
+
+                  <!-- Node 2B: Tool Calling / MCP -->
+                  <g transform="translate(188, 68)">
+                    <rect width="88" height="40" rx="10" fill="#0f1524" stroke="#818cf8" stroke-width="1.2" />
+                    <text x="44" y="18" fill="#e2e8f0" font-family="JetBrains Mono" font-size="9" font-weight="600" text-anchor="middle">MCP TOOLS</text>
+                    <text x="44" y="31" fill="#818cf8" font-family="JetBrains Mono" font-size="8" text-anchor="middle">FastAPI SSE</text>
+                  </g>
+
+                  <!-- Node 2C: SHAP / XAI -->
+                  <g transform="translate(188, 128)">
+                    <rect width="88" height="40" rx="10" fill="#0f1524" stroke="#10b981" stroke-width="1.2" />
+                    <text x="44" y="18" fill="#e2e8f0" font-family="JetBrains Mono" font-size="9" font-weight="600" text-anchor="middle">XAI / EVAL</text>
+                    <text x="44" y="31" fill="#10b981" font-family="JetBrains Mono" font-size="8" text-anchor="middle">SHAP Guard</text>
+                  </g>
+
+                  <!-- Output Synthesis Node -->
+                  <g transform="translate(342, 66)">
+                    <circle cx="18" cy="22" r="18" fill="#0f1524" stroke="#22d3ee" stroke-width="1.5" />
+                    <text x="18" y="25" fill="#22d3ee" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle">OUT</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Live Telemetry Footer -->
+              <div class="p-3 rounded-xl bg-black/40 border border-white/[0.06] font-mono text-[11px] flex items-center justify-between">
+                <span id="agent-log-text" class="text-slate-300 truncate">
+                  <span class="text-emerald-400 mr-1.5">&#9679;</span>[READY] Multi-Agent Orchestrator online (99.8% eval pass)
+                </span>
+                <span class="text-cyan-400 shrink-0 ml-2">42ms</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Metrics Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+        <div class="spotlight-card p-5 hero-stagger">
+          <div class="spotlight-content flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-cyan-400/10 border border-cyan-400/25 flex items-center justify-center text-cyan-400 text-lg shrink-0">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div>
+              <div class="font-syne text-2xl font-extrabold text-white">37+</div>
+              <div class="text-xs text-slate-400">Modules in NyayaMitra AI</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-card p-5 hero-stagger">
+          <div class="spotlight-content flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-indigo-400/10 border border-indigo-400/25 flex items-center justify-center text-indigo-400 text-lg shrink-0">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div>
+              <div class="font-syne text-2xl font-extrabold text-white">4 Roles</div>
+              <div class="text-xs text-slate-400">AI &amp; Full-Stack Internships</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-card p-5 hero-stagger">
+          <div class="spotlight-content flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center text-emerald-400 text-lg shrink-0">
+              <i class="fa-solid fa-file-shield"></i>
+            </div>
+            <div>
+              <div class="font-syne text-2xl font-extrabold text-white">2026</div>
+              <div class="text-xs text-slate-400">MARL Cyber Defence Paper</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-card p-5 hero-stagger">
+          <div class="spotlight-content flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-purple-400/10 border border-purple-400/25 flex items-center justify-center text-purple-400 text-lg shrink-0">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <div class="font-syne text-lg sm:text-xl font-extrabold text-white leading-tight">M.Sc. IT</div>
+              <div class="text-xs text-slate-400">AI/ML Specialization</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DUAL-DIRECTION TECH MARQUEE ==================== -->
+  <div class="py-8 border-y border-white/[0.06] bg-[#070910] overflow-hidden marquee-wrapper space-y-3">
+    <!-- Row 1: Leftward -->
+    <div class="marquee-track-left flex items-center gap-4">
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-cyan-300"><i class="fa-solid fa-robot mr-2"></i>Agentic AI Workflows</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">LangGraph &amp; LangChain</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-indigo-300">Multi-Agent RAG</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">Model Context Protocol (MCP)</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-emerald-300">Gemini API &amp; Groq API</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">Hybrid Search &amp; Reranking</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-cyan-300">PyTorch &amp; LoRA Fine-Tuning</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">Explainable AI (SHAP)</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-cyan-300"><i class="fa-solid fa-robot mr-2"></i>Agentic AI Workflows</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">LangGraph &amp; LangChain</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-indigo-300">Multi-Agent RAG</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">Model Context Protocol (MCP)</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-emerald-300">Gemini API &amp; Groq API</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">Hybrid Search &amp; Reranking</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-cyan-300">PyTorch &amp; LoRA Fine-Tuning</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">Explainable AI (SHAP)</span>
+    </div>
+
+    <!-- Row 2: Rightward -->
+    <div class="marquee-track-right flex items-center gap-4">
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-indigo-300">Python &amp; FastAPI</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">React 19 &amp; Next.js</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-cyan-300">PostgreSQL &amp; pgvector</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">SSE Real-Time Streaming</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-emerald-300">MongoDB &amp; Redis</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">Docker &amp; AWS CI/CD</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-indigo-300">JWT &amp; API Security</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">Tailwind CSS &amp; TypeScript</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-indigo-300">Python &amp; FastAPI</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">React 19 &amp; Next.js</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-cyan-300">PostgreSQL &amp; pgvector</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">SSE Real-Time Streaming</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-emerald-300">MongoDB &amp; Redis</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">Docker &amp; AWS CI/CD</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-indigo-300">JWT &amp; API Security</span>
+      <span class="px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-xs text-slate-300">Tailwind CSS &amp; TypeScript</span>
+    </div>
+  </div>
+
+  <!-- ==================== WORK EXPERIENCE SECTION ==================== -->
+  <section id="experience" class="py-24 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-header mb-16">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">01 // Career Trajectory</span>
+        <h2 class="font-syne text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-2">Work Experience</h2>
+        <p class="text-slate-400 mt-3 max-w-2xl text-sm sm:text-base">
+          Proven track record delivering agentic AI workflows, full-stack web architectures, enterprise .NET systems, and end-to-end client solutions.
+        </p>
+      </div>
+
+      <!-- Timeline Container -->
+      <div class="relative pl-8 sm:pl-12 space-y-10" id="timeline-container">
+        <div class="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-cyan-400 via-indigo-500 to-emerald-400/40 rounded-full"></div>
+
+        <!-- Role 1: Crelon -->
+        <div class="timeline-item relative group">
+          <span class="absolute -left-[29px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#05060a] border-2 border-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.6)] group-hover:scale-125 transition-transform"></span>
+          <div class="spotlight-card lift-card p-6 sm:p-7">
+            <div class="spotlight-content">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">Full Stack Developer Intern</h3>
+                  <p class="text-indigo-400 font-semibold text-sm">Crelon</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/25 font-mono text-xs text-cyan-300">
+                  <i class="fa-regular fa-calendar"></i> May 2026 &ndash; Oct 2026
+                </span>
+              </div>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Completed a 6-month Full Stack Developer internship, working across frontend interfaces and backend architecture of production web applications.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-slate-300">Full-Stack Web</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-slate-300">Frontend &amp; Backend</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-slate-300">REST APIs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 2: Capabl India -->
+        <div class="timeline-item relative group">
+          <span class="absolute -left-[29px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#05060a] border-2 border-indigo-400 shadow-[0_0_12px_rgba(99,102,241,0.6)] group-hover:scale-125 transition-transform"></span>
+          <div class="spotlight-card lift-card p-6 sm:p-7">
+            <div class="spotlight-content">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">Agentic AI Intern (Applied AI Residency)</h3>
+                  <p class="text-cyan-400 font-semibold text-sm">Capabl India &mdash; Agentic AI Saksham Programme</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-full bg-indigo-400/10 border border-indigo-400/25 font-mono text-xs text-indigo-300">
+                  <i class="fa-regular fa-calendar"></i> Jan 2026 &ndash; Mar 2026
+                </span>
+              </div>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Completed a 2-month project-based Applied AI Residency on agentic AI and multi-agent workflows under the Agentic AI Saksham programme. Delivered project outcomes aligned with defined objectives; certified for commendable technical acumen and problem-solving approach.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-400/10 border border-cyan-400/20 font-mono text-xs text-cyan-300">Agentic AI</span>
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-400/10 border border-indigo-400/20 font-mono text-xs text-indigo-300">Multi-Agent Workflows</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-slate-300">Applied AI Residency</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 3: Eunioa Softech -->
+        <div class="timeline-item relative group">
+          <span class="absolute -left-[29px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#05060a] border-2 border-slate-500 group-hover:border-emerald-400 group-hover:scale-125 transition-all"></span>
+          <div class="spotlight-card lift-card p-6 sm:p-7">
+            <div class="spotlight-content">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">Software Developer Intern</h3>
+                  <p class="text-slate-400 font-semibold text-sm">Eunioa Softech</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.1] font-mono text-xs text-slate-300">
+                  <i class="fa-regular fa-calendar"></i> May 2023 &ndash; Sep 2023
+                </span>
+              </div>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Developed and maintained web pages in C#.NET MVC and worked with the team to hit project milestones on schedule.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-slate-300">C#.NET MVC</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-slate-300">Web Engineering</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-slate-300">Milestone Delivery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 4: Freelance -->
+        <div class="timeline-item relative group">
+          <span class="absolute -left-[29px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-[#05060a] border-2 border-slate-500 group-hover:border-cyan-400 group-hover:scale-125 transition-all"></span>
+          <div class="spotlight-card lift-card p-6 sm:p-7">
+            <div class="spotlight-content">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">Freelance Web Developer &amp; Designer</h3>
+                  <p class="text-slate-400 font-semibold text-sm">Self-Employed</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 self-start sm:self-center px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.1] font-mono text-xs text-slate-300">
+                  <i class="fa-regular fa-calendar"></i> 2022 &ndash; 2023
+                </span>
+              </div>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Designed and delivered client websites across e-commerce, interior design, and local business sectors, owning the project lifecycle from requirements to deployment.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-slate-300">UI/UX Design</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-slate-300">E-Commerce</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-slate-300">Full Lifecycle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS SECTION ==================== -->
+  <section id="projects" class="py-24 relative border-t border-white/[0.06] bg-[#070910]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="reveal-header flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">02 // Engineered Systems</span>
+          <h2 class="font-syne text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-2">AI &amp; Full-Stack Projects</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Click any project card to inspect its <span class="text-cyan-300">system architecture</span>, LLM pipeline flow, and engineering highlights.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="project-filters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl font-mono text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer">
+            All (6)
+          </button>
+          <button data-filter="genai" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-semibold bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:border-cyan-400/50 transition-colors whitespace-nowrap cursor-pointer">
+            Generative &amp; Agentic AI
+          </button>
+          <button data-filter="ml" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-semibold bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:border-cyan-400/50 transition-colors whitespace-nowrap cursor-pointer">
+            ML &amp; Research
+          </button>
+          <button data-filter="fullstack" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-semibold bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:border-cyan-400/50 transition-colors whitespace-nowrap cursor-pointer">
+            Full-Stack
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Project Cards Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- 1. NyayaMitra -->
+        <article onclick="openProjectModal('nyayamitra')" class="project-card spotlight-card lift-card p-6 flex flex-col justify-between cursor-pointer group" data-categories="genai fullstack" data-cursor="INSPECT">
+          <div class="spotlight-content">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-lg">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 font-mono text-[11px] text-emerald-300">
+                37-Module Flagship
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-cyan-300 transition-colors mb-1">NyayaMitra &mdash; AI Legal Workspace</h3>
+            <p class="font-mono text-xs text-cyan-400 mb-3">React 19 &bull; FastAPI &bull; MongoDB &bull; Gemini API &bull; JWT</p>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Built a 37-module AI legal platform: contract review with risk scoring and downloadable redline DOCX, bulk review of 2–20 files, scam and URL fraud detection, CNR court-case decoding, and 12 contract templates in 5 Indian languages.
+            </p>
+          </div>
+          <div class="spotlight-content pt-4 border-t border-white/[0.08] flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-cyan-300">SSE Streaming</span>
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-slate-300">13 Collections</span>
+            </div>
+            <span class="font-mono text-xs text-cyan-400 group-hover:translate-x-1 transition-transform">Architecture &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 2. Smart Legal Advisor -->
+        <article onclick="openProjectModal('smartlegal')" class="project-card spotlight-card lift-card p-6 flex flex-col justify-between cursor-pointer group" data-categories="genai fullstack" data-cursor="INSPECT">
+          <div class="spotlight-content">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-indigo-400/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 text-lg">
+                <i class="fa-solid fa-network-wired"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-indigo-400/10 border border-indigo-400/25 font-mono text-[11px] text-indigo-300">
+                Multi-Agent RAG
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-indigo-300 transition-colors mb-1">Smart Legal Advisor</h3>
+            <p class="font-mono text-xs text-indigo-400 mb-3">Multi-Agent RAG &bull; LLM Orchestration &bull; FastAPI &bull; Next.js</p>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Designed a multi-agent Retrieval-Augmented Generation (RAG) pipeline for legal queries, coordinating specialized AI agents through a FastAPI backend with a Next.js frontend.
+            </p>
+          </div>
+          <div class="spotlight-content pt-4 border-t border-white/[0.08] flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-indigo-300">Agent Routing</span>
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-slate-300">Next.js</span>
+            </div>
+            <span class="font-mono text-xs text-indigo-400 group-hover:translate-x-1 transition-transform">Architecture &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 3. Lumina Learning -->
+        <article onclick="openProjectModal('lumina')" class="project-card spotlight-card lift-card p-6 flex flex-col justify-between cursor-pointer group" data-categories="genai fullstack" data-cursor="INSPECT">
+          <div class="spotlight-content">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-purple-400/15 border border-purple-400/30 flex items-center justify-center text-purple-400 text-lg">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-purple-400/10 border border-purple-400/25 font-mono text-[11px] text-purple-300">
+                Team Lead (4 Devs)
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-purple-300 transition-colors mb-1">Lumina Learning</h3>
+            <p class="font-mono text-xs text-purple-400 mb-3">LangChain &bull; Groq API &bull; FastAPI &bull; React.js &bull; Firebase</p>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Led a 4-member team and the LLM agent pipeline of an AI study platform that turns uploaded PDF/DOCX files into quizzes, flashcards, summaries, and audio lessons, with a progress analytics dashboard.
+            </p>
+          </div>
+          <div class="spotlight-content pt-4 border-t border-white/[0.08] flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-purple-300">LangChain</span>
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-slate-300">Groq LPU</span>
+            </div>
+            <span class="font-mono text-xs text-purple-400 group-hover:translate-x-1 transition-transform">Architecture &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 4. VittaScore -->
+        <article onclick="openProjectModal('vittascore')" class="project-card spotlight-card lift-card p-6 flex flex-col justify-between cursor-pointer group" data-categories="ml genai" data-cursor="INSPECT">
+          <div class="spotlight-content">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-lg">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 font-mono text-[11px] text-amber-300">
+                TetraTHON 2026
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-amber-300 transition-colors mb-1">VittaScore &mdash; Explainable Credit AI</h3>
+            <p class="font-mono text-xs text-amber-400 mb-3">XGBoost &bull; SHAP &bull; Explainable AI &bull; FastAPI &bull; Streamlit</p>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Built a hackathon prototype for Tier-2/3 India users with explainable credit-likelihood scoring (SHAP), conversational risk assessment, and personalized micro-investment projections.
+            </p>
+          </div>
+          <div class="spotlight-content pt-4 border-t border-white/[0.08] flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-amber-300">SHAP XAI</span>
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-slate-300">XGBoost</span>
+            </div>
+            <span class="font-mono text-xs text-amber-400 group-hover:translate-x-1 transition-transform">Architecture &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 5. MARL Research -->
+        <article onclick="openProjectModal('marl')" class="project-card spotlight-card lift-card p-6 flex flex-col justify-between cursor-pointer group" data-categories="ml" data-cursor="INSPECT">
+          <div class="spotlight-content">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-rose-400/15 border border-rose-400/30 flex items-center justify-center text-rose-400 text-lg">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-rose-400/10 border border-rose-400/25 font-mono text-[11px] text-rose-300">
+                Research Co-author 2026
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-rose-300 transition-colors mb-1">MARL for Self-Healing Cyber Defence in IDS</h3>
+            <p class="font-mono text-xs text-rose-400 mb-3">Multi-Agent Reinforcement Learning &bull; Python &bull; Parul University</p>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Co-authored a research manuscript on autonomous self-healing intrusion detection with peers and a faculty guide at Parul University.
+            </p>
+          </div>
+          <div class="spotlight-content pt-4 border-t border-white/[0.08] flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-rose-300">MARL</span>
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-slate-300">Cyber IDS</span>
+            </div>
+            <span class="font-mono text-xs text-rose-400 group-hover:translate-x-1 transition-transform">Architecture &rarr;</span>
+          </div>
+        </article>
+
+        <!-- 6. Saara AI / Mizu -->
+        <article onclick="openProjectModal('saara')" class="project-card spotlight-card lift-card p-6 flex flex-col justify-between cursor-pointer group" data-categories="genai fullstack" data-cursor="INSPECT">
+          <div class="spotlight-content">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-lg">
+                <i class="fa-solid fa-wave-square"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 font-mono text-[11px] text-emerald-300">
+                Real-Time Voice AI
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-emerald-300 transition-colors mb-1">Saara AI / Mizu &mdash; Voice Companion</h3>
+            <p class="font-mono text-xs text-emerald-400 mb-3">FastAPI &bull; React &bull; Live2D &bull; Groq LLM &bull; Azure Speech</p>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Low-latency conversational AI voice companion with real-time Groq streaming, Azure Speech neural TTS, Live2D avatar lip-sync expressions, and natural voice barge-in interruption handling.
+            </p>
+          </div>
+          <div class="spotlight-content pt-4 border-t border-white/[0.08] flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-emerald-300">Live2D Sync</span>
+              <span class="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-slate-300">Barge-In</span>
+            </div>
+            <span class="font-mono text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">Architecture &rarr;</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Additional Systems Strip -->
+      <div class="mt-10 spotlight-card p-6">
+        <div class="spotlight-content">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <h3 class="font-display text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-cubes text-cyan-400"></i>
+              Additional ML &amp; Full-Stack Applications
+            </h3>
+            <span class="font-mono text-xs text-slate-400">Also engineered &amp; shipped</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-cyan-400/35 transition-colors">
+              <div class="font-display font-semibold text-sm text-white">MedAI Assist</div>
+              <p class="text-xs text-slate-400 mt-1">Random Forest, Flask, React; diagnostic classification across 41 diseases &amp; 132 symptoms.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-cyan-400/35 transition-colors">
+              <div class="font-display font-semibold text-sm text-white">AI Health Monitoring System</div>
+              <p class="text-xs text-slate-400 mt-1">Python, Streamlit &amp; LLM-powered patient vitals analysis and automated clinical summaries.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-cyan-400/35 transition-colors">
+              <div class="font-display font-semibold text-sm text-white">AI Scheduler</div>
+              <p class="text-xs text-slate-400 mt-1">Autonomous LLM task planning, priority scoring, and calendar optimization assistant.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-indigo-400/35 transition-colors">
+              <div class="font-display font-semibold text-sm text-white">Hospital Management System</div>
+              <p class="text-xs text-slate-400 mt-1">End-to-end clinical administration, patient admissions, and medical record management.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-indigo-400/35 transition-colors">
+              <div class="font-display font-semibold text-sm text-white">TECHUB</div>
+              <p class="text-xs text-slate-400 mt-1">Collaborative developer hub and technical knowledge repository.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-indigo-400/35 transition-colors">
+              <div class="font-display font-semibold text-sm text-white">WebDeck</div>
+              <p class="text-xs text-slate-400 mt-1">Modular web workspace and interactive component dashboard.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== TECHNICAL SKILLS BENTO MATRIX ==================== -->
+  <section id="skills" class="py-24 relative border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-header flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">03 // Capabilities Matrix</span>
+          <h2 class="font-syne text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-2">Technical Stack</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Full-spectrum engineering across Generative AI, multi-agent orchestration, machine learning, backend APIs, vector databases, and modern frontends.
+          </p>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+          <input type="text" id="skill-search" placeholder="Search skill (e.g. LangGraph, SHAP)..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] focus:border-cyan-400 focus:outline-none text-xs text-white placeholder-slate-500 font-mono" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
+        
+        <!-- 1. Generative AI & LLMs -->
+        <div class="skill-card spotlight-card p-6">
+          <div class="spotlight-content">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Generative AI &amp; LLMs</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-cyan-400/10 border border-cyan-400/25 text-cyan-300 font-mono text-xs">Large Language Models (LLMs)</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-cyan-400/10 border border-cyan-400/25 text-cyan-300 font-mono text-xs">RAG</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Embeddings &amp; Semantic Search</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Hybrid Search &amp; Reranking</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-cyan-400/10 border border-cyan-400/25 text-cyan-300 font-mono text-xs">Multi-Agent Systems</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-cyan-400/10 border border-cyan-400/25 text-cyan-300 font-mono text-xs">Agentic AI Workflows</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">LangGraph</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Tool Calling</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">MCP</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Prompt Engineering</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">LLM Evaluation</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">LLM Orchestration</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">LangChain</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Gemini API</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Groq API</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Machine Learning -->
+        <div class="skill-card spotlight-card p-6">
+          <div class="spotlight-content">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-indigo-400/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Machine Learning &amp; XAI</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-indigo-400/10 border border-indigo-400/25 text-indigo-300 font-mono text-xs">PyTorch</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-indigo-400/10 border border-indigo-400/25 text-indigo-300 font-mono text-xs">Transformers</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Fine-Tuning (LoRA)</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Scikit-learn</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Random Forest</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">XGBoost</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-indigo-400/10 border border-indigo-400/25 text-indigo-300 font-mono text-xs">Explainable AI (SHAP)</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Multi-Agent Reinforcement Learning</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Intrusion Detection</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Model Evaluation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Backend & APIs -->
+        <div class="skill-card spotlight-card p-6">
+          <div class="spotlight-content">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                <i class="fa-solid fa-server"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Backend, APIs &amp; Languages</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-emerald-400/10 border border-emerald-400/25 text-emerald-300 font-mono text-xs">Python</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-emerald-400/10 border border-emerald-400/25 text-emerald-300 font-mono text-xs">FastAPI</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">JavaScript &amp; SQL</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Flask &amp; Django</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Node.js &amp; Express.js</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">REST API Design</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">JWT Authentication</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">API Security</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">SSE Streaming</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Redis &amp; Streamlit</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">.NET</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Frontend & UI -->
+        <div class="skill-card spotlight-card p-6">
+          <div class="spotlight-content">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-purple-400/15 border border-purple-400/30 flex items-center justify-center text-purple-400">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Frontend &amp; UI/UX</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-purple-400/10 border border-purple-400/25 text-purple-300 font-mono text-xs">React.js</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-purple-400/10 border border-purple-400/25 text-purple-300 font-mono text-xs">Next.js</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Vite</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Tailwind CSS</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">HTML5 &amp; CSS3</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Bootstrap</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">UI/UX Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Databases & Vector Search -->
+        <div class="skill-card spotlight-card p-6">
+          <div class="spotlight-content">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-sky-400/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Databases &amp; Vector Search</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-sky-400/10 border border-sky-400/25 text-sky-300 font-mono text-xs">PostgreSQL</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-sky-400/10 border border-sky-400/25 text-sky-300 font-mono text-xs">pgvector</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">MongoDB (PyMongo)</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Microsoft SQL Server</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Firebase</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Cloud, DevOps & Foundations -->
+        <div class="skill-card spotlight-card p-6">
+          <div class="spotlight-content">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
+                <i class="fa-solid fa-cloud"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Cloud, DevOps &amp; Core</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-amber-400/10 border border-amber-400/25 text-amber-300 font-mono text-xs">Docker</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-amber-400/10 border border-amber-400/25 text-amber-300 font-mono text-xs">AWS</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">CI/CD (GitHub Actions)</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Linux &amp; Git/GitHub</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Automated Testing</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Data Structures &amp; Algorithms</span>
+              <span class="skill-pill px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-xs">Agile/Scrum &amp; TCP/IP, SDN</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION & CERTIFICATIONS ==================== -->
+  <section id="education" class="py-24 relative border-t border-white/[0.06] bg-[#070910]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-header mb-12">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">04 // Academic &amp; Verified Credentials</span>
+        <h2 class="font-syne text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-2">Education &amp; Certifications</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Education -->
+        <div class="lg:col-span-6 space-y-5">
+          <h3 class="font-display text-lg font-bold text-slate-200 flex items-center gap-2.5">
+            <i class="fa-solid fa-graduation-cap text-cyan-400"></i>
+            Education
+          </h3>
+
+          <div class="spotlight-card lift-card p-6 border-l-4 border-l-cyan-400">
+            <div class="spotlight-content">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 font-mono text-xs">2027 (Pursuing)</span>
+                <span class="font-mono text-xs text-slate-400">Postgraduate</span>
+              </div>
+              <h4 class="font-display text-xl font-bold text-white">M.Sc. Information Technology (AI/ML Specialization)</h4>
+              <p class="text-indigo-400 font-semibold text-sm mt-1">Parul University</p>
+              <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
+                Focused on Artificial Intelligence, Machine Learning, and Multi-Agent Reinforcement Learning; co-authored 2026 cyber-defence IDS research manuscript.
+              </p>
+            </div>
+          </div>
+
+          <div class="spotlight-card lift-card p-6 border-l-4 border-l-indigo-400">
+            <div class="spotlight-content">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-indigo-400/15 text-indigo-300 font-mono text-xs">2023 &bull; CGPA: 7.6</span>
+                <span class="font-mono text-xs text-slate-400">Undergraduate</span>
+              </div>
+              <h4 class="font-display text-xl font-bold text-white">B.Sc. Information Technology</h4>
+              <p class="text-cyan-400 font-semibold text-sm mt-1">KV Pendharkar College, Mumbai University</p>
+              <p class="text-slate-400 text-xs sm:text-sm mt-3 leading-relaxed">
+                Core foundation in Data Structures &amp; Algorithms, Database Systems, Computer Networks, and Full-Stack Software Engineering.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="lg:col-span-6 space-y-5">
+          <h3 class="font-display text-lg font-bold text-slate-200 flex items-center gap-2.5">
+            <i class="fa-solid fa-award text-indigo-400"></i>
+            Certifications &amp; NQT Scores
+          </h3>
+
+          <div class="space-y-4">
+            <div class="spotlight-card p-5">
+              <div class="spotlight-content flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 shrink-0">
+                  <i class="fa-solid fa-certificate text-lg"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="font-display font-bold text-white text-base">Full Stack Developer Internship</h4>
+                    <span class="font-mono text-xs text-cyan-400">Oct 2026</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">Crelon &mdash; Certified completion of 6-month full-stack development internship.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-card p-5">
+              <div class="spotlight-content flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-indigo-400/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 shrink-0">
+                  <i class="fa-solid fa-robot text-lg"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="font-display font-bold text-white text-base">Applied AI Residency Internship (Agentic AI)</h4>
+                    <span class="font-mono text-xs text-indigo-400">Mar 2026</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">Capabl India &mdash; Certified for commendable technical acumen in agentic AI workflows.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-card p-5">
+              <div class="spotlight-content flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                  <i class="fa-solid fa-chart-simple text-lg"></i>
+                </div>
+                <div class="w-full">
+                  <h4 class="font-display font-bold text-white text-base">National Qualifier Test (NQT)</h4>
+                  <div class="grid grid-cols-3 gap-2.5 font-mono text-xs mt-3">
+                    <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-center">
+                      <div class="text-emerald-400 font-bold text-base">70%</div>
+                      <div class="text-slate-400 text-[11px]">Foundation</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-center">
+                      <div class="text-cyan-400 font-bold text-base">60%</div>
+                      <div class="text-slate-400 text-[11px]">Programming</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-center">
+                      <div class="text-indigo-400 font-bold text-base">50%</div>
+                      <div class="text-slate-400 text-[11px]">Advanced</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="py-24 relative border-t border-white/[0.06] aurora-mesh">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-header text-center max-w-2xl mx-auto mb-14">
+        <span class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">05 // Initiate Connection</span>
+        <h2 class="font-syne text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-2">Let's Build Intelligent Systems</h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          Actively seeking <span class="text-white font-medium">Junior AI Engineer</span> or <span class="text-white font-medium">Generative AI Developer</span> opportunities. Reach out directly or send a message below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Direct Contact Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="spotlight-card p-5">
+            <div class="spotlight-content flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 shrink-0">
+                  <i class="fa-regular fa-envelope text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-mono text-slate-400">Email</div>
+                  <div class="text-sm font-semibold text-white truncate">sahil09kharwar@gmail.com</div>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('sahil09kharwar@gmail.com', 'Email')" class="magnetic-el px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-cyan-400 hover:text-slate-950 border border-white/[0.1] text-slate-200 text-xs font-mono transition-colors shrink-0 cursor-pointer" data-cursor="COPY">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="spotlight-card p-5">
+            <div class="spotlight-content flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                  <i class="fa-solid fa-phone text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-mono text-slate-400">Phone / WhatsApp</div>
+                  <div class="text-sm font-semibold text-white truncate">+91 9766581768</div>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('+91 9766581768', 'Phone number')" class="magnetic-el px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-emerald-400 hover:text-slate-950 border border-white/[0.1] text-slate-200 text-xs font-mono transition-colors shrink-0 cursor-pointer" data-cursor="COPY">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="spotlight-card p-5">
+            <div class="spotlight-content flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-indigo-400/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 shrink-0">
+                <i class="fa-solid fa-location-dot text-lg"></i>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-slate-400">Location</div>
+                <div class="text-sm font-semibold text-white">Ambernath (East), Mumbai, Maharashtra</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <a href="https://github.com/sahilkharwar" target="_blank" rel="noopener noreferrer" class="magnetic-el spotlight-card p-4 text-center" data-cursor="GITHUB">
+              <div class="spotlight-content flex items-center justify-center gap-2.5 text-sm font-semibold text-white">
+                <i class="fa-brands fa-github text-lg text-cyan-400"></i> GitHub
+              </div>
+            </a>
+            <a href="https://linkedin.com/in/sahil-kharwar-68bb2425a" target="_blank" rel="noopener noreferrer" class="magnetic-el spotlight-card p-4 text-center" data-cursor="LINKEDIN">
+              <div class="spotlight-content flex items-center justify-center gap-2.5 text-sm font-semibold text-white">
+                <i class="fa-brands fa-linkedin text-lg text-indigo-400"></i> LinkedIn
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7 spotlight-card p-6 sm:p-8">
+          <form id="contact-form" class="spotlight-content space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block font-mono text-xs text-slate-400 mb-1.5">Your Name</label>
+                <input type="text" id="sender-name" required placeholder="Alex Rivera" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/[0.1] focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500" />
+              </div>
+              <div>
+                <label for="sender-email" class="block font-mono text-xs text-slate-400 mb-1.5">Your Email</label>
+                <input type="email" id="sender-email" required placeholder="alex@company.ai" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/[0.1] focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="message-subject" class="block font-mono text-xs text-slate-400 mb-1.5">Subject / Role</label>
+              <input type="text" id="message-subject" required placeholder="Junior AI Engineer / GenAI Developer Opportunity" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/[0.1] focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500" />
+            </div>
+
+            <div>
+              <label for="message-body" class="block font-mono text-xs text-slate-400 mb-1.5">Message</label>
+              <textarea id="message-body" rows="4" required placeholder="Hi Sahil, we explored NyayaMitra and your agentic AI builds and would love to discuss an opportunity..." class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/[0.1] focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500 resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+              <span class="text-xs text-slate-400 font-mono">
+                <i class="fa-solid fa-bolt text-cyan-400 mr-1"></i>Direct dispatch to sahil09kharwar@gmail.com
+              </span>
+              <button type="submit" class="magnetic-el btn-aurora inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-display font-semibold text-sm text-white cursor-pointer" data-cursor="SEND">
+                <i class="fa-solid fa-paper-plane"></i>
+                Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/[0.06] py-8 bg-[#040508]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-7 h-7 rounded-lg bg-cyan-400/15 border border-cyan-400/35 flex items-center justify-center text-cyan-300 font-syne font-bold text-xs">SK</span>
+        <span class="text-xs sm:text-sm text-slate-400">&copy; 2026 <span class="text-slate-200 font-medium">Sahil Kharwar</span>. Engineered for Generative AI &amp; Full-Stack Excellence.</span>
+      </div>
+      <div class="flex items-center gap-5 text-slate-400 text-sm">
+        <a href="https://github.com/sahilkharwar" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors" aria-label="GitHub"><i class="fa-brands fa-github text-lg"></i></a>
+        <a href="https://linkedin.com/in/sahil-kharwar-68bb2425a" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin text-lg"></i></a>
+        <a href="#hero" class="font-mono text-xs text-cyan-400 hover:underline">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT ARCHITECTURE MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div id="modal-panel" class="relative w-full max-w-2xl rounded-2xl bg-[#0b0e17] border border-cyan-400/35 shadow-[0_25px_80px_rgba(0,0,0,0.9)] overflow-hidden transform scale-95 opacity-0 transition-all duration-200">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] bg-white/[0.02]">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-badge" class="px-2.5 py-0.5 rounded-full bg-cyan-400/15 border border-cyan-400/30 font-mono text-[11px] text-cyan-300">ARCHITECTURE</span>
+          <span class="font-mono text-xs text-slate-400">blueprint.spec</span>
+        </div>
+        <button onclick="closeProjectModal()" class="w-8 h-8 rounded-lg bg-white/[0.05] hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 flex items-center justify-center transition-colors cursor-pointer" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 sm:p-7 space-y-5 max-h-[80vh] overflow-y-auto">
+        <div>
+          <h3 id="modal-title" class="font-syne text-2xl sm:text-3xl font-extrabold text-white"></h3>
+          <p id="modal-subtitle" class="font-mono text-xs text-cyan-400 mt-1"></p>
+        </div>
+
+        <p id="modal-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+
+        <!-- Pipeline Flow Diagram -->
+        <div class="p-4 rounded-xl bg-black/50 border border-white/[0.08] space-y-2.5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">System Pipeline Flow</div>
+          <div id="modal-pipeline" class="flex flex-wrap items-center gap-2 font-mono text-xs"></div>
+        </div>
+
+        <!-- Engineering Highlights -->
+        <div class="space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Key Engineering Highlights</div>
+          <ul id="modal-highlights" class="space-y-2 text-sm text-slate-300"></ul>
+        </div>
+
+        <!-- Tech Stack Pills -->
+        <div class="pt-3 border-t border-white/[0.08] flex flex-wrap gap-2" id="modal-tags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTWEIGHT 60FPS INTERACTIVE ENGINE ==================== -->
+  <script>
+    /**
+     * Project Architecture Data Store for Interactive Modal
+     */
+    const PROJECT_SPECS = {
+      nyayamitra: {
+        badge: '37-MODULE FLAGSHIP',
+        title: 'NyayaMitra — AI Legal Workspace',
+        subtitle: 'React 19 • FastAPI • MongoDB • Gemini API • JWT & SSE Streaming',
+        desc: 'A comprehensive 37-module AI legal workspace engineered for Indian legal workflows, enabling contract risk scoring, downloadable redline DOCX generation, bulk review of 2–20 contracts, scam/URL fraud detection, CNR court-case decoding, and 12 legal templates across 5 Indian languages.',
+        pipeline: ['Client Upload (PDF/DOCX)', 'FastAPI + JWT Auth', 'Gemini Legal Agent', 'SSE Token Stream', 'Redline DOCX & Risk Score'],
+        highlights: [
+          'Engineered FastAPI REST & Server-Sent Events (SSE) streaming endpoints with JWT/bcrypt user isolation.',
+          'Architected user-scoped persistence across 13 MongoDB collections.',
+          'Delivered across three spiral engineering iterations with zero test failures recorded.'
+        ],
+        tags: ['React 19', 'FastAPI', 'MongoDB', 'Gemini API', 'JWT/bcrypt', 'SSE Streaming', 'Python DOCX']
+      },
+      smartlegal: {
+        badge: 'MULTI-AGENT RAG',
+        title: 'Smart Legal Advisor',
+        subtitle: 'Multi-Agent RAG • LLM Orchestration • FastAPI • Next.js',
+        desc: 'An intelligent multi-agent Retrieval-Augmented Generation (RAG) system built for legal research and statutory query resolution, orchestrating specialized retrieval, reasoning, and verification agents.',
+        pipeline: ['User Legal Query', 'Query Decomposer Agent', 'Vector Retriever', 'Legal Reasoning Agent', 'Next.js Cited Response'],
+        highlights: [
+          'Coordinated specialized AI agents to decompose complex legal questions and synthesize grounded citations.',
+          'Built high-concurrency asynchronous FastAPI orchestration layer connected to a modern Next.js frontend.'
+        ],
+        tags: ['Multi-Agent RAG', 'LLM Orchestration', 'FastAPI', 'Next.js', 'Semantic Search', 'Python']
+      },
+      lumina: {
+        badge: 'TEAM LEAD • 4 MEMBERS',
+        title: 'Lumina Learning',
+        subtitle: 'LangChain • Groq API • FastAPI • React.js • Firebase',
+        desc: 'Led a 4-member engineering team and designed the core LLM agent pipeline for an AI-powered study companion that transforms uploaded PDF and DOCX documents into interactive quizzes, flashcards, concise summaries, and audio lessons.',
+        pipeline: ['PDF/DOCX Ingestion', 'LangChain Chunking', 'Groq LPU Inference', 'Quiz/Flashcard/Audio Gen', 'Firebase Analytics'],
+        highlights: [
+          'Directed a 4-developer team from system architecture to full-stack integration.',
+          'Leveraged Groq API ultra-low-latency inference for instant multi-modal study asset generation.',
+          'Integrated real-time progress analytics and learner tracking via Firebase.'
+        ],
+        tags: ['LangChain', 'Groq API', 'FastAPI', 'React.js', 'Firebase', 'Team Leadership']
+      },
+      vittascore: {
+        badge: 'TETRATHON 2026',
+        title: 'VittaScore — Explainable Credit AI',
+        subtitle: 'XGBoost • SHAP • Explainable AI (XAI) • FastAPI • Streamlit',
+        desc: 'Hackathon prototype crafted for Tier-2 and Tier-3 India users, combining gradient-boosted credit-likelihood scoring with transparent SHAP feature explanations, conversational risk profiling, and micro-investment projections.',
+        pipeline: ['Financial Profile Input', 'XGBoost Scoring Model', 'SHAP Feature Attribution', 'Conversational Risk Advisor', 'Micro-Investment Plan'],
+        highlights: [
+          'Eliminated black-box credit decisions using SHAP (SHapley Additive exPlanations) visual breakdowns.',
+          'Combined deterministic ML scoring with conversational AI risk guidance and tailored savings forecasts.'
+        ],
+        tags: ['XGBoost', 'SHAP', 'Explainable AI', 'FastAPI', 'Streamlit', 'Scikit-learn']
+      },
+      marl: {
+        badge: 'RESEARCH CO-AUTHOR 2026',
+        title: 'MARL for Self-Healing Cyber Defence in IDS',
+        subtitle: 'Multi-Agent Reinforcement Learning • Python • Parul University',
+        desc: 'Co-authored a 2026 research manuscript at Parul University investigating autonomous, self-healing Intrusion Detection Systems (IDS) driven by cooperative Multi-Agent Reinforcement Learning.',
+        pipeline: ['Network Telemetry', 'Distributed IDS Agents', 'MARL Policy Coordination', 'Autonomous Threat Mitigation', 'Self-Healing Recovery'],
+        highlights: [
+          'Co-authored alongside academic peers and faculty guidance at Parul University (2026).',
+          'Explored decentralized reinforcement learning agents capable of detecting anomalies and autonomously isolating network threats.'
+        ],
+        tags: ['Multi-Agent RL', 'Python', 'Intrusion Detection', 'Cyber Security', 'Academic Research']
+      },
+      saara: {
+        badge: 'REAL-TIME VOICE AI',
+        title: 'Saara AI / Mizu — Voice Companion',
+        subtitle: 'FastAPI • React/TypeScript • Live2D • Groq LLM • Azure Speech',
+        desc: 'Real-time conversational AI voice companion engineered for ultra-low latency interaction, pairing streaming Groq LLM responses with Azure Speech neural synthesis, Live2D facial animations, and natural barge-in interruption.',
+        pipeline: ['Voice Capture & VAD', 'Groq Streaming LLM', 'Azure Neural TTS', 'Live2D Lip-Sync Engine', 'Barge-In Interrupt'],
+        highlights: [
+          'Engineered sub-second conversational turn-taking with real-time audio chunk streaming and barge-in support.',
+          'Synchronized Live2D avatar expressions with emotional tone and speech phonemes.'
+        ],
+        tags: ['FastAPI', 'React', 'TypeScript', 'Groq API', 'Azure Speech', 'Live2D']
+      }
+    };
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Snappy 0.65s Boot Curtain
+      const preloader = document.getElementById('preloader');
+      const loaderBar = document.getElementById('loader-bar');
+      const loaderPercent = document.getElementById('loader-percent');
+      const loaderStatus = document.getElementById('loader-status');
+
+      const bootSteps = [
+        'Loading neural indices...',
+        'Mounting agentic orchestrator...',
+        'System online.'
+      ];
+
+      const progress = { val: 0 };
+      gsap.to(progress, {
+        val: 100,
+        duration: 0.65,
+        ease: 'power2.out',
+        onUpdate: () => {
+          const pct = Math.round(progress.val);
+          loaderBar.style.width = `${pct}%`;
+          loaderPercent.textContent = `${pct}%`;
+          const stepIdx = Math.min(Math.floor((pct / 100) * bootSteps.length), bootSteps.length - 1);
+          loaderStatus.textContent = bootSteps[stepIdx];
+        },
+        onComplete: () => {
+          gsap.to(preloader, {
+            opacity: 0,
+            duration: 0.35,
+            ease: 'power2.out',
+            onComplete: () => {
+              preloader.style.display = 'none';
+              triggerHeroEntrance();
+            }
+          });
+        }
+      });
+
+      initScrollProgress();
+      initCustomMagneticCursor();
+      initOptimizedSpotlightCards();
+      initScrollAnimations();
+      initInteractiveFilters();
+      initAgentPulseSimulator();
+    });
+
+    /**
+     * Passive RAF-throttled Scroll Progress Bar
+     */
+    function initScrollProgress() {
+      const bar = document.getElementById('scroll-progress');
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            bar.style.width = `${pct}%`;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    /**
+     * Hero Staggered Entrance (Clears inline transform on finish so CSS hover lift stays crisp)
+     */
+    function triggerHeroEntrance() {
+      gsap.from('.hero-stagger', {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
+    }
+
+    /**
+     * Lightweight Once-Only ScrollTrigger Animations
+     */
+    function initScrollAnimations() {
+      gsap.utils.toArray('.reveal-header').forEach((header) => {
+        gsap.from(header, {
+          y: 20,
+          opacity: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: header,
+            start: 'top 88%',
+            once: true
+          }
+        });
+      });
+
+      gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+        gsap.from(item, {
+          x: -18,
+          opacity: 0,
+          duration: 0.55,
+          delay: i * 0.05,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 88%',
+            once: true
+          }
+        });
+      });
+
+      gsap.from('.project-card', {
+        y: 24,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#projects-grid',
+          start: 'top 86%',
+          once: true
+        }
+      });
+
+      gsap.from('.skill-card', {
+        y: 22,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.05,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#skills-grid',
+          start: 'top 86%',
+          once: true
+        }
+      });
+    }
+
+    /**
+     * GPU-Composited Magnetic Cursor (Single RAF loop, translate3d only)
+     */
+    function initCustomMagneticCursor() {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+
+      const dot = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      const label = document.getElementById('cursor-label');
+      if (!dot || !ring) return;
+
+      let mouseX = -100;
+      let mouseY = -100;
+      let ringX = -100;
+      let ringY = -100;
+      let started = false;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!started) {
+          ringX = mouseX;
+          ringY = mouseY;
+          started = true;
+        }
+        dot.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
+      }, { passive: true });
+
+      function renderCursor() {
+        ringX += (mouseX - ringX) * 0.22;
+        ringY += (mouseY - ringY) * 0.22;
+        const offset = ring.offsetWidth * 0.5 || 18;
+        ring.style.transform = `translate3d(${ringX - offset}px, ${ringY - offset}px, 0)`;
+        requestAnimationFrame(renderCursor);
+      }
+      requestAnimationFrame(renderCursor);
+
+      document.querySelectorAll('[data-cursor], a, button').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          const cursorText = el.getAttribute('data-cursor');
+          if (cursorText) {
+            ring.style.width = '60px';
+            ring.style.height = '60px';
+            ring.style.backgroundColor = 'rgba(34, 211, 238, 0.14)';
+            ring.style.borderColor = 'rgba(34, 211, 238, 0.85)';
+            label.textContent = cursorText;
+            label.style.opacity = '1';
+          } else {
+            ring.style.width = '46px';
+            ring.style.height = '46px';
+            ring.style.borderColor = 'rgba(34, 211, 238, 0.75)';
+          }
+        });
+
+        el.addEventListener('mouseleave', () => {
+          ring.style.width = '36px';
+          ring.style.height = '36px';
+          ring.style.backgroundColor = 'rgba(34, 211, 238, 0.05)';
+          ring.style.borderColor = 'rgba(34, 211, 238, 0.5)';
+          label.style.opacity = '0';
+          if (el.classList.contains('magnetic-el')) {
+            el.style.transform = 'translate3d(0, 0, 0)';
+          }
+        });
+
+        if (el.classList.contains('magnetic-el')) {
+          let cachedRect = null;
+          el.addEventListener('mouseenter', () => {
+            cachedRect = el.getBoundingClientRect();
+          });
+          el.addEventListener('mousemove', (e) => {
+            if (!cachedRect) cachedRect = el.getBoundingClientRect();
+            const relX = (e.clientX - cachedRect.left - cachedRect.width / 2) * 0.2;
+            const relY = (e.clientY - cachedRect.top - cachedRect.height / 2) * 0.2;
+            el.style.transform = `translate3d(${relX.toFixed(1)}px, ${relY.toFixed(1)}px, 0)`;
+          }, { passive: true });
+        }
+      });
+    }
+
+    /**
+     * Zero-Layout-Thrash Spotlight Cards (Caches bounding rect on mouseenter, RAF throttled)
+     */
+    function initOptimizedSpotlightCards() {
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        let rect = null;
+        let rafPending = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        card.addEventListener('mouseenter', () => {
+          rect = card.getBoundingClientRect();
+        });
+
+        card.addEventListener('mousemove', (e) => {
+          if (!rect) rect = card.getBoundingClientRect();
+          lastX = e.clientX - rect.left;
+          lastY = e.clientY - rect.top;
+
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(() => {
+              card.style.setProperty('--mx', `${lastX}px`);
+              card.style.setProperty('--my', `${lastY}px`);
+              rafPending = false;
+            });
+          }
+        }, { passive: true });
+
+        card.addEventListener('mouseleave', () => {
+          rect = null;
+        });
+      });
+    }
+
+    /**
+     * Hero Agentic Pipeline Pulse Simulator
+     */
+    function initAgentPulseSimulator() {
+      const btn = document.getElementById('trigger-agent-pulse');
+      const logText = document.getElementById('agent-log-text');
+      if (!btn || !logText) return;
+
+      const logs = [
+        '<span class="text-cyan-400 mr-1.5">&#9679;</span>[PLANNER] Decomposing query into 3 sub-tasks...',
+        '<span class="text-indigo-400 mr-1.5">&#9679;</span>[RAG] Hybrid pgvector retrieval (top_k=5, 0.94 sim)...',
+        '<span class="text-emerald-400 mr-1.5">&#9679;</span>[XAI] SHAP guardrails verified &mdash; response synthesized.'
+      ];
+
+      btn.addEventListener('click', () => {
+        let step = 0;
+        logText.innerHTML = logs[0];
+        const interval = setInterval(() => {
+          step++;
+          if (step < logs.length) {
+            logText.innerHTML = logs[step];
+          } else {
+            clearInterval(interval);
+          }
+        }, 650);
+      });
+    }
+
+    /**
+     * Project Filtering & Skill Search
+     */
+    function initInteractiveFilters() {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => {
+            b.classList.remove('active');
+            b.classList.add('bg-white/[0.04]', 'text-slate-300', 'border', 'border-white/[0.08]');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('bg-white/[0.04]', 'text-slate-300', 'border', 'border-white/[0.08]');
+
+          const category = btn.getAttribute('data-filter');
+          projectCards.forEach((card) => {
+            const cats = card.getAttribute('data-categories').split(' ');
+            if (category === 'all' || cats.includes(category)) {
+              card.style.display = 'flex';
+              gsap.fromTo(card, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform' });
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      const skillSearch = document.getElementById('skill-search');
+      const skillCards = document.querySelectorAll('.skill-card');
+      skillSearch.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        skillCards.forEach((card) => {
+          const pills = card.querySelectorAll('.skill-pill');
+          let match = false;
+          pills.forEach((pill) => {
+            if (!q || pill.textContent.toLowerCase().includes(q)) {
+              pill.style.display = 'inline-block';
+              pill.classList.toggle('ring-1', Boolean(q));
+              pill.classList.toggle('ring-cyan-400', Boolean(q));
+              match = true;
+            } else {
+              pill.style.display = 'none';
+            }
+          });
+          card.style.display = match ? 'block' : 'none';
+        });
+      });
+    }
+
+    /**
+     * Interactive Project Architecture Modal Handlers
+     */
+    function openProjectModal(projectId) {
+      const spec = PROJECT_SPECS[projectId];
+      if (!spec) return;
+
+      document.getElementById('modal-badge').textContent = spec.badge;
+      document.getElementById('modal-title').textContent = spec.title;
+      document.getElementById('modal-subtitle').textContent = spec.subtitle;
+      document.getElementById('modal-desc').textContent = spec.desc;
+
+      const pipelineEl = document.getElementById('modal-pipeline');
+      pipelineEl.innerHTML = spec.pipeline
+        .map((step, idx) => {
+          const pill = `<span class="px-2.5 py-1 rounded-lg bg-cyan-400/10 border border-cyan-400/25 text-cyan-200">${step}</span>`;
+          return idx < spec.pipeline.length - 1 ? `${pill}<span class="text-slate-500">&rarr;</span>` : pill;
+        })
+        .join('');
+
+      const highlightsEl = document.getElementById('modal-highlights');
+      highlightsEl.innerHTML = spec.highlights
+        .map((h) => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i><span>${h}</span></li>`)
+        .join('');
+
+      const tagsEl = document.getElementById('modal-tags');
+      tagsEl.innerHTML = spec.tags
+        .map((t) => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/[0.08] font-mono text-xs text-slate-300">${t}</span>`)
+        .join('');
+
+      const modal = document.getElementById('project-modal');
+      const panel = document.getElementById('modal-panel');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        panel.classList.remove('scale-95', 'opacity-0');
+        panel.classList.add('scale-100', 'opacity-100');
+      });
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      const panel = document.getElementById('modal-panel');
+      panel.classList.remove('scale-100', 'opacity-100');
+      panel.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 180);
+    }
+
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    /**
+     * Toast Notification & Clipboard Utility (iFrame Safe)
+     */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0b0e17] border border-cyan-400/40 text-white text-xs sm:text-sm font-medium shadow-2xl transition-all duration-300 translate-y-3 opacity-0';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-3', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-y-3', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function copyToClipboard(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${label} copied: ${text}`);
+      } catch (err) {
+        showToast(`Please copy ${label}: ${text}`);
+      }
+    }
+
+    /**
+     * Mobile Menu & Contact Form
+     */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuIcon.className = hidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.className = 'fa-solid fa-bars text-base';
+      });
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const subject = document.getElementById('message-subject').value.trim();
+      const body = document.getElementById('message-body').value.trim();
+
+      showToast(`Thanks ${name}! Launching email draft to Sahil...`);
+      const mailto = `mailto:sahil09kharwar@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${body}`)}`;
+      setTimeout(() => { window.location.href = mailto; }, 500);
+    });
+
+    /**
+     * High-FPS Neural Constellation Canvas (Capped DPR, Batched Strokes, Offscreen Pause via IntersectionObserver)
+     */
+    window.onload = function () {
+      const canvas = document.getElementById('neural-canvas');
+      const heroSection = document.getElementById('hero');
+      if (!canvas || !heroSection) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let nodes = [];
+      let isHeroVisible = true;
+      let rafId = null;
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.active = true;
+      }, { passive: true });
+
+      heroSection.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      });
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = heroSection.offsetWidth;
+        height = heroSection.offsetHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createNodes();
+      }
+
+      function createNodes() {
+        const count = Math.min(Math.floor((width * height) / 28000), 38);
+        nodes = [];
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.42,
+            vy: (Math.random() - 0.5) * 0.42,
+            r: Math.random() * 1.4 + 1.1,
+            isCyan: i % 2 === 0
+          });
+        }
+      }
+
+      function animate() {
+        if (!isHeroVisible) {
+          rafId = null;
+          return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Update positions
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          if (pointer.active) {
+            const dx = n.x - pointer.x;
+            const dy = n.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 19600 && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const force = (140 - dist) / 140;
+              n.x += (dx / dist) * force * 0.85;
+              n.y += (dy / dist) * force * 0.85;
+            }
+          }
+        }
+
+        // Batch draw connecting lines in a single path pass
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.11)';
+        ctx.lineWidth = 0.8;
+        for (let i = 0; i < nodes.length; i++) {
+          const n1 = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const n2 = nodes[j];
+            const dx = n1.x - n2.x;
+            const dy = n1.y - n2.y;
+            if (dx * dx + dy * dy < 16900) {
+              ctx.moveTo(n1.x, n1.y);
+              ctx.lineTo(n2.x, n2.y);
+            }
+          }
+        }
+        ctx.stroke();
+
+        // Batch draw pointer synaptic beams
+        if (pointer.active) {
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(99, 102, 241, 0.24)';
+          ctx.lineWidth = 0.9;
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            const dx = n.x - pointer.x;
+            const dy = n.y - pointer.y;
+            if (dx * dx + dy * dy < 22500) {
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(pointer.x, pointer.y);
+            }
+          }
+          ctx.stroke();
+        }
+
+        // Batch draw cyan nodes then indigo nodes
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.55)';
+        ctx.beginPath();
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (n.isCyan) {
+            ctx.moveTo(n.x + n.r, n.y);
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          }
+        }
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(99, 102, 241, 0.55)';
+        ctx.beginPath();
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!n.isCyan) {
+            ctx.moveTo(n.x + n.r, n.y);
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          }
+        }
+        ctx.fill();
+
+        rafId = requestAnimationFrame(animate);
+      }
+
+      // Pause canvas loop completely when hero is scrolled out of view
+      const observer = new IntersectionObserver((entries) => {
+        isHeroVisible = entries[0].isIntersecting;
+        if (isHeroVisible && !rafId) {
+          rafId = requestAnimationFrame(animate);
+        }
+      }, { threshold: 0.05 });
+
+      observer.observe(heroSection);
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeCanvas, 150);
+      });
+
+      resizeCanvas();
+      rafId = requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
